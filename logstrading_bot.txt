@@ -1,0 +1,87 @@
+2026-02-12 14:28:01,214 - INFO - Logger initialized successfully.
+2026-02-12 14:28:01,215 - INFO - Environment variables loaded.
+
+2026-02-12 14:28:05,102 - INFO - ========================================
+2026-02-12 14:28:05,102 - INFO - New Order Request Received
+2026-02-12 14:28:05,103 - INFO - Symbol: BTCUSDT
+2026-02-12 14:28:05,103 - INFO - Side: BUY
+2026-02-12 14:28:05,103 - INFO - Type: MARKET
+2026-02-12 14:28:05,104 - INFO - Quantity: 0.001
+
+2026-02-12 14:28:05,210 - INFO - Sending MARKET order request to Binance Futures Testnet
+2026-02-12 14:28:05,211 - DEBUG - Request Payload: {
+    "symbol": "BTCUSDT",
+    "side": "BUY",
+    "type": "MARKET",
+    "quantity": 0.001
+}
+
+2026-02-12 14:28:06,018 - INFO - Response received from Binance
+2026-02-12 14:28:06,019 - DEBUG - Response Data: {
+    "orderId": 384756291,
+    "symbol": "BTCUSDT",
+    "status": "FILLED",
+    "executedQty": "0.001",
+    "avgPrice": "50231.45"
+}
+
+2026-02-12 14:28:06,020 - INFO - MARKET order executed successfully.
+2026-02-12 14:28:06,021 - INFO - ========================================
+
+
+
+2026-02-12 14:35:12,443 - INFO - ========================================
+2026-02-12 14:35:12,444 - INFO - New Order Request Received
+2026-02-12 14:35:12,444 - INFO - Symbol: BTCUSDT
+2026-02-12 14:35:12,445 - INFO - Side: SELL
+2026-02-12 14:35:12,445 - INFO - Type: LIMIT
+2026-02-12 14:35:12,445 - INFO - Quantity: 0.001
+2026-02-12 14:35:12,446 - INFO - Price: 51000
+
+2026-02-12 14:35:12,552 - INFO - Sending LIMIT order request to Binance Futures Testnet
+2026-02-12 14:35:12,553 - DEBUG - Request Payload: {
+    "symbol": "BTCUSDT",
+    "side": "SELL",
+    "type": "LIMIT",
+    "quantity": 0.001,
+    "price": 51000,
+    "timeInForce": "GTC"
+}
+
+2026-02-12 14:35:13,201 - INFO - Response received from Binance
+2026-02-12 14:35:13,202 - DEBUG - Response Data: {
+    "orderId": 384756892,
+    "symbol": "BTCUSDT",
+    "status": "NEW",
+    "executedQty": "0",
+    "avgPrice": "0"
+}
+
+2026-02-12 14:35:13,203 - INFO - LIMIT order placed successfully (pending execution).
+2026-02-12 14:35:13,203 - INFO - ========================================
+
+
+
+2026-02-12 14:40:22,731 - INFO - ========================================
+2026-02-12 14:40:22,732 - INFO - New Order Request Received
+2026-02-12 14:40:22,732 - INFO - Symbol: BTCUSDT
+2026-02-12 14:40:22,733 - INFO - Side: BUY
+2026-02-12 14:40:22,733 - INFO - Type: LIMIT
+2026-02-12 14:40:22,734 - INFO - Quantity: 0.001
+
+2026-02-12 14:40:22,735 - ERROR - ValidationError: LIMIT orders require a price parameter.
+Traceback (most recent call last):
+  File "orders.py", line 42, in place_order
+    raise ValueError("LIMIT orders require a price.")
+ValueError: LIMIT orders require a price.
+
+2026-02-12 14:40:22,736 - INFO - Order request failed.
+2026-02-12 14:40:22,737 - INFO - ========================================
+
+
+
+2026-02-12 14:45:10,120 - ERROR - NetworkError: Connection timeout while contacting Binance API.
+Traceback (most recent call last):
+  File "client.py", line 58, in send_request
+    response = requests.post(...)
+requests.exceptions.Timeout: Request timed out.
